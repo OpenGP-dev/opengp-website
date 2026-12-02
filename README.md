@@ -10,6 +10,11 @@ It is a static site with no build step: `index.html`, `assets/css/site.css`, `as
 and the media in `assets/`. Open `index.html` in a browser to see it, or serve the folder with
 anything (`python -m http.server`).
 
+`rankings.html` is the Internet Ranking: GP 2's Time Attack boards, which the page reads in the
+browser from OpenGP's services (OpenGP-dev/opengp-services, `https://api.opengp.officiallysp.net`).
+The services answer only pages on this site's address (`https://opengp.officiallysp.net`), so a
+copy opened from disk or another address shows the page without the times.
+
 ## Publishing
 
 `.github/workflows/pages.yml` publishes the repository's root to GitHub Pages on every push to the
