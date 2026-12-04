@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rankings · OpenGP</title>
+  <meta name="description"
+    content="Mario Kart Arcade GP 2 Time Attack rankings.">
+  <meta name="theme-color" content="#151a25">
+  <link rel="icon" href="assets/img/favicon.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/MPLUSRounded1c-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/MPLUSRounded1c-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="wordmark" href="index.html" aria-label="OpenGP home">Open<span class="gp">GP</span></a>
+      <nav aria-label="Sections">
+        <a href="index.html#trailer">Trailer</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="rankings.html" aria-current="page">Rankings</a>
+        <a href="index.html#questions">Q&A</a>
+      </nav>
+      <a class="button primary small" href="index.html#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section rankings">
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Rankings</h1>
+          <p>Mario Kart Arcade GP 2 Time Attack. Sign in from OpenGP's menu and race with a Mario Card to post a
+            time.</p>
+        </div>
+
+        <div class="rank-bar" role="group" aria-label="Filters">
+          <div class="seg" role="radiogroup" aria-label="Engine class" data-filter="engine">
+            <button type="button" role="radio" data-value="1">100cc</button>
+            <button type="button" role="radio" data-value="2">150cc</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Direction" data-filter="direction">
+            <button type="button" role="radio" data-value="normal">Normal</button>
+            <button type="button" role="radio" data-value="reverse">Reverse</button>
+          </div>
+        </div>
+
+        <div class="rank-layout">
+          <nav class="courses" aria-label="Courses">
+            <p class="rank-status" data-courses-status>Loading…</p>
+            <ol data-courses></ol>
+          </nav>
+
+          <div class="board" aria-live="polite">
+            <div class="board-head">
+              <h2 data-board-title>Pick a course</h2>
+              <p class="under" data-board-sub></p>
+            </div>
+            <p class="rank-status" data-board-status hidden></p>
+            <div class="board-scroll">
+              <table data-board hidden>
+                <caption class="visually-hidden">Times, fastest first</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="num">#</th>
+                    <th scope="col">Player</th>
+                    <th scope="col">Character</th>
+                    <th scope="col" class="kart">Kart</th>
+                    <th scope="col" class="num">Time</th>
+                    <th scope="col" class="when">Set</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <p class="under">Best time per player. GP 1 coming later.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a class="wordmark" href="index.html" aria-label="OpenGP home">Open<span class="gp">GP</span></a>
+          <p>The OpenGP would like to thank Dolphin, the reference for Gekko, GameCube and Triforce behaviour, and to
+            naari3's mkgp2-decomp and mkgp2-patch for the names of the games' functions.</p>
+        </div>
+        <ul>
+          <li><a href="https://github.com/OpenGP-dev/OpenGP">OpenGP on GitHub</a></li>
+        </ul>
+      </div>
+      <p class="legal">Mario Kart and Mario Card are trademarks of Nintendo and Namco; Pac-Man and Tamagotchi are
+        trademarks of Bandai Namco; other names belong to their owners. This project is not affiliated with or endorsed
+        by Nintendo, Bandai Namco or Sega.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/rankings.js" defer></script>
+</body>
+
+</html>
