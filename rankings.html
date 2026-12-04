@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Internet Ranking: OpenGP</title>
+  <title>Rankings · OpenGP</title>
   <meta name="description"
-    content="The fastest Time Attack times in Mario Kart Arcade GP 2, sent from OpenGP after each run with a Mario Card.">
+    content="Mario Kart Arcade GP 2 Time Attack rankings.">
   <meta name="theme-color" content="#151a25">
   <link rel="icon" href="assets/img/favicon.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -35,12 +35,12 @@
     <section class="section rankings">
       <div class="wrap">
         <div class="section-head">
-          <h1>Internet Ranking</h1>
-          <p>The fastest Time Attack times in Mario Kart Arcade GP 2. Sign in under Internet Ranking in
-            OpenGP's menu, play Time Attack with a Mario Card, and your time comes here by itself.</p>
+          <h1>Rankings</h1>
+          <p>Mario Kart Arcade GP 2 Time Attack. Sign in from OpenGP's menu and race with a Mario Card to post a
+            time.</p>
         </div>
 
-        <div class="rank-bar" role="group" aria-label="Which times">
+        <div class="rank-bar" role="group" aria-label="Filters">
           <div class="seg" role="radiogroup" aria-label="Engine class" data-filter="engine">
             <button type="button" role="radio" data-value="1">100cc</button>
             <button type="button" role="radio" data-value="2">150cc</button>
@@ -53,19 +53,19 @@
 
         <div class="rank-layout">
           <nav class="courses" aria-label="Courses">
-            <p class="rank-status" data-courses-status>Loading the courses…</p>
+            <p class="rank-status" data-courses-status>Loading…</p>
             <ol data-courses></ol>
           </nav>
 
           <div class="board" aria-live="polite">
             <div class="board-head">
-              <h2 data-board-title>Choose a course</h2>
+              <h2 data-board-title>Pick a course</h2>
               <p class="under" data-board-sub></p>
             </div>
             <p class="rank-status" data-board-status hidden></p>
             <div class="board-scroll">
               <table data-board hidden>
-                <caption class="visually-hidden">Times on this course, fastest first</caption>
+                <caption class="visually-hidden">Times, fastest first</caption>
                 <thead>
                   <tr>
                     <th scope="col" class="num">#</th>
@@ -82,8 +82,7 @@
           </div>
         </div>
 
-        <p class="under">Times come from the Ranking Password the game shows after a Time Attack run with a
-          Mario Card. Each player's best on a course counts. GP 1 comes later.</p>
+        <p class="under">Best time per player. GP 1 coming later.</p>
       </div>
     </section>
   </main>

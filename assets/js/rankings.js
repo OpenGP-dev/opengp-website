@@ -145,7 +145,7 @@
   async function loadCharts() {
     const status = $("[data-courses-status]");
     status.hidden = false;
-    status.textContent = "Loading the courses…";
+    status.textContent = "Loading…";
     try {
       const data = await getJson(`${API}/charts`);
       charts = new Map();
@@ -160,11 +160,11 @@
         state.engine = busiest.engine_class;
       }
     } catch {
-      status.textContent = "The Internet Ranking can't be reached right now. ";
+      status.textContent = "Couldn't load the rankings. ";
       const retry = document.createElement("button");
       retry.type = "button";
       retry.className = "linkish";
-      retry.textContent = "Try again";
+      retry.textContent = "Retry";
       retry.addEventListener("click", loadCharts);
       status.append(retry);
     }
@@ -179,7 +179,7 @@
     const status = $("[data-board-status]");
     const table = $("[data-board]");
     if (state.course === null) {
-      title.textContent = "Choose a course";
+      title.textContent = "Pick a course";
       sub.textContent = "";
       table.hidden = true;
       status.hidden = true;
@@ -190,7 +190,7 @@
     sub.textContent = `${CUPS[course >> 1][0]} · ${ENGINES[engine]} · ${direction === "reverse" ? "Reverse" : "Normal"}`;
     const request = ++boardRequest;
     status.hidden = false;
-    status.textContent = "Loading the times…";
+    status.textContent = "Loading…";
     try {
       const data = await getJson(`${API}/boards/${course}/${direction}/${engine}?limit=100`);
       if (request !== boardRequest) return;
@@ -219,16 +219,16 @@
       if (rows.length) {
         status.hidden = true;
       } else {
-        status.textContent = "No times on this course yet. Play it in Time Attack with a Mario Card, signed in, to set the first.";
+        status.textContent = "No times yet.";
       }
     } catch {
       if (request !== boardRequest) return;
       table.hidden = true;
-      status.textContent = "These times can't be loaded right now. ";
+      status.textContent = "Couldn't load the times. ";
       const retry = document.createElement("button");
       retry.type = "button";
       retry.className = "linkish";
-      retry.textContent = "Try again";
+      retry.textContent = "Retry";
       retry.addEventListener("click", loadBoard);
       status.append(retry);
     }
