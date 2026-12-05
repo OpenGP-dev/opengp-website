@@ -10,6 +10,10 @@ It is a static site with no build step: `index.html`, `assets/css/site.css`, `as
 and the media in `assets/`. Open `index.html` in a browser to see it, or serve the folder with
 anything (`python -m http.server`).
 
+`rankings.html` reads GP 2's Time Attack times from `https://api.opengp.officiallysp.net`
+(OpenGP-dev/opengp-services). The API only answers `https://opengp.officiallysp.net`, so a local
+copy or a preview shows no times.
+
 ## Publishing
 
 `.github/workflows/pages.yml` publishes the repository's root to GitHub Pages on every push to the

@@ -597,6 +597,114 @@ dialog.lightbox .controls button:hover { background: var(--panel-hover); }
 .faq .answer p + p { margin-top: 0.8em; }
 .faq .answer a { color: var(--blue-soft); }
 
+/* ---- Internet Ranking (rankings.html) ------------------------------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.top nav a[aria-current="page"] { color: var(--chalk); background: var(--panel); }
+.rankings h1 { font-size: var(--t-heading); }
+.rankings .under { margin-top: 28px; }
+
+/* The class and direction: the launcher's segmented choices. */
+.rank-bar { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.seg {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  background: var(--asphalt-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.seg button {
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 800;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+}
+.seg button:hover { color: var(--chalk); background: var(--panel); }
+.seg button[aria-checked="true"] { background: var(--marquee); color: var(--ink-on-marquee); }
+
+.rank-layout {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+.rank-layout > * { min-width: 0; }
+/* On a narrow screen the board comes first (the busiest course opens), with the courses under it. */
+@media (max-width: 860px) {
+  .rank-layout { grid-template-columns: minmax(0, 1fr); }
+  .rank-layout .board { order: -1; }
+}
+
+.courses ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.courses .cup {
+  font-size: var(--t-small);
+  font-weight: 800;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.course {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--chalk);
+  cursor: pointer;
+}
+.course:hover { background: var(--panel); }
+.course[aria-current="true"] { background: var(--panel); border-color: var(--line); box-shadow: inset 3px 0 0 var(--marquee); }
+.course .name { font-weight: 800; }
+.course .record { font-size: var(--t-small); color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.course.empty .name { font-weight: 400; color: var(--dim); }
+.course.empty .record { color: var(--faint); }
+
+.board-head h2 { font-size: var(--t-title); }
+.board-head .under { margin-top: 6px; }
+.rank-status { color: var(--dim); margin-top: 18px; }
+.rank-status[hidden] { display: none; }
+.linkish { font: inherit; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; }
+.linkish:hover { color: var(--blue-soft); }
+
+.board-scroll { overflow-x: auto; margin-top: 18px; }
+.board table { border-collapse: collapse; width: 100%; min-width: 520px; font-variant-numeric: tabular-nums; }
+.board th, .board td { text-align: left; padding: 11px 14px 11px 0; border-top: 1px solid var(--line); }
+.board thead th { border-top: 0; padding-top: 0; font-size: var(--t-small); color: var(--faint); font-weight: 800; }
+.board td { color: var(--dim); }
+.board td.player { color: var(--chalk); font-weight: 800; }
+.board td.time { color: var(--chalk); font-weight: 800; }
+.board .num { text-align: right; width: 1%; white-space: nowrap; }
+.board th.num:first-child, .board td.num:first-child { text-align: left; padding-right: 18px; }
+.board .when { white-space: nowrap; }
+.board tr.first td:first-child { color: var(--marquee); font-weight: 800; }
+/* A phone keeps the rank, player, character and time. */
+@media (max-width: 560px) {
+  .board .kart, .board .when { display: none; }
+  .board table { min-width: 0; }
+}
+
 /* ---- Footer --------------------------------------------------------- */
 
 .foot {
