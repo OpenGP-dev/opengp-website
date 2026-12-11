@@ -699,6 +699,8 @@ dialog.lightbox .controls button:hover { background: var(--panel-hover); }
 .board th.num:first-child, .board td.num:first-child { text-align: left; padding-right: 18px; }
 .board .when { white-space: nowrap; }
 .board tr.first td:first-child { color: var(--marquee); font-weight: 800; }
+/* GP 1's passwords don't say which kart. */
+.board table.no-karts .kart { display: none; }
 /* A phone keeps the rank, player, character and time. */
 @media (max-width: 560px) {
   .board .kart, .board .when { display: none; }
