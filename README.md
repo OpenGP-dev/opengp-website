@@ -16,10 +16,10 @@ anything (`python -m http.server`).
 
 ## Publishing
 
-`.github/workflows/pages.yml` publishes the repository's root to GitHub Pages on every push to the
-default branch. In the repository's Settings, under Pages, set the source to **GitHub Actions**
-once. The social preview's address in `index.html` (`og:image`) assumes the site lives at
-`https://opengp-dev.github.io/opengp-website/`; change it if the site gets a domain.
+Netlify publishes the repository's root at `https://opengp.officiallysp.net` on every push to the
+default branch, and builds a preview of each pull request. Its settings are in Netlify, not in this
+repository. The social preview's address in `index.html` (`og:image`) is on that domain; change it
+if the site moves.
 
 ## A new release
 
